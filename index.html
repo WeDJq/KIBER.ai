@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>KIBER.ai | Интеллектуальный ассистент нового поколения</title>
+    <title>KIBER.ai | Когнитивный ИИ ассистент</title>
     <!-- Google Fonts & иконки -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
@@ -16,41 +16,50 @@
 
         body {
             font-family: 'Inter', sans-serif;
-            background: #0b0f1c;
-            color: #eef2ff;
+            background: #0a0c15;
+            color: #edf2ff;
             overflow-x: hidden;
             line-height: 1.5;
         }
 
-        /* анимированный градиентный фон, hi-tech атмосфера KIBER.ai */
-        .gradient-bg {
+        /* уникальный фирменный фон KIBER.ai — кибер-текстура с динамикой */
+        .kiber-bg {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
             z-index: -2;
-            background: radial-gradient(circle at 10% 20%, rgba(15, 25, 45, 1) 0%, #030712 100%);
+            background: radial-gradient(ellipse at 30% 40%, #0d111c 0%, #02040c 100%);
         }
 
-        .gradient-bg::before {
+        .kiber-bg::before {
             content: "";
             position: absolute;
-            width: 200%;
-            height: 200%;
-            top: -50%;
-            left: -50%;
-            background: radial-gradient(circle, rgba(0, 255, 255, 0.12) 0%, rgba(0, 0, 0, 0) 70%);
-            animation: pulseMove 18s ease infinite;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                repeating-linear-gradient(0deg, rgba(0, 255, 200, 0.02) 0px, rgba(0, 255, 200, 0.02) 1px, transparent 1px, transparent 12px),
+                repeating-linear-gradient(90deg, rgba(0, 255, 200, 0.02) 0px, rgba(0, 255, 200, 0.02) 1px, transparent 1px, transparent 12px);
+            pointer-events: none;
         }
 
-        @keyframes pulseMove {
-            0% { transform: translate(0%, 0%) scale(1); opacity: 0.4; }
-            50% { transform: translate(8%, 5%) scale(1.2); opacity: 0.7; }
-            100% { transform: translate(0%, 0%) scale(1); opacity: 0.4; }
+        .kiber-bg::after {
+            content: "";
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            top: -25%;
+            left: -25%;
+            background: radial-gradient(circle, rgba(0, 180, 220, 0.08) 0%, rgba(0, 0, 0, 0) 70%);
+            animation: slowDrift 24s infinite alternate;
         }
 
-        /* главный контейнер */
+        @keyframes slowDrift {
+            0% { transform: translate(0%, 0%) scale(1); opacity: 0.3; }
+            100% { transform: translate(-5%, -3%) scale(1.3); opacity: 0.6; }
+        }
+
         .app {
             max-width: 1400px;
             margin: 0 auto;
@@ -58,15 +67,16 @@
             min-height: 100vh;
             display: flex;
             flex-direction: column;
+            position: relative;
         }
 
-        /* хедер */
+        /* хедер KIBER — футуристичный минимализм */
         .header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 1rem 0 1.5rem;
-            border-bottom: 1px solid rgba(0, 255, 255, 0.3);
+            padding: 1rem 0 1.2rem;
+            border-bottom: 1px solid rgba(0, 210, 190, 0.4);
             flex-wrap: wrap;
             gap: 1rem;
         }
@@ -74,53 +84,53 @@
         .logo {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 14px;
         }
 
         .logo-icon {
-            font-size: 2rem;
-            filter: drop-shadow(0 0 8px #0ff);
-            animation: subtleGlow 3s infinite alternate;
+            font-size: 2.2rem;
+            filter: drop-shadow(0 0 6px #0ff9);
+            animation: pulseCyan 2.8s infinite alternate;
         }
 
-        @keyframes subtleGlow {
-            0% { filter: drop-shadow(0 0 2px cyan); }
-            100% { filter: drop-shadow(0 0 10px #00ccff); }
+        @keyframes pulseCyan {
+            0% { filter: drop-shadow(0 0 2px #0ff); text-shadow: 0 0 0px cyan; }
+            100% { filter: drop-shadow(0 0 12px #0ff); text-shadow: 0 0 4px cyan; }
         }
 
         .logo h1 {
-            font-size: 1.9rem;
+            font-size: 2rem;
             font-weight: 700;
-            background: linear-gradient(135deg, #fff, #2dd4bf, #22d3ee);
+            background: linear-gradient(115deg, #FFFFFF, #2dd4bf, #22d3ee, #a5f3fc);
             background-clip: text;
             -webkit-background-clip: text;
             color: transparent;
-            letter-spacing: -0.5px;
+            letter-spacing: -0.8px;
         }
 
         .badge {
-            background: rgba(0, 255, 255, 0.15);
-            backdrop-filter: blur(4px);
-            padding: 6px 14px;
-            border-radius: 100px;
-            font-size: 0.8rem;
+            background: rgba(0, 210, 190, 0.18);
+            backdrop-filter: blur(8px);
+            padding: 5px 14px;
+            border-radius: 40px;
+            font-size: 0.75rem;
             font-weight: 500;
-            border: 1px solid rgba(0, 255, 255, 0.5);
-            color: #a5f3fc;
+            border: 1px solid rgba(0, 230, 210, 0.5);
+            color: #b4f0f0;
         }
 
-        /* контейнер чата */
+        /* контейнер чата — стекло */
         .chat-container {
             flex: 1;
             display: flex;
             flex-direction: column;
             margin: 2rem 0 1.5rem;
-            background: rgba(15, 23, 42, 0.5);
-            backdrop-filter: blur(10px);
+            background: rgba(8, 12, 25, 0.55);
+            backdrop-filter: blur(12px);
             border-radius: 2rem;
-            border: 1px solid rgba(0, 255, 255, 0.25);
+            border: 1px solid rgba(0, 210, 190, 0.35);
             overflow: hidden;
-            box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.6);
         }
 
         .messages-area {
@@ -129,57 +139,57 @@
             padding: 1.8rem 1.5rem;
             display: flex;
             flex-direction: column;
-            gap: 1.5rem;
+            gap: 1.6rem;
             scroll-behavior: smooth;
         }
 
         .message {
             display: flex;
             gap: 1rem;
-            animation: fadeSlideUp 0.25s ease-out;
+            animation: slideReveal 0.28s ease-out;
         }
 
-        @keyframes fadeSlideUp {
-            from { opacity: 0; transform: translateY(12px); }
-            to { opacity: 1; transform: translateY(0); }
+        @keyframes slideReveal {
+            from { opacity: 0; transform: translateX(-6px); }
+            to { opacity: 1; transform: translateX(0); }
         }
 
         .avatar {
-            width: 40px;
-            height: 40px;
-            border-radius: 12px;
+            width: 42px;
+            height: 42px;
+            border-radius: 14px;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 1.3rem;
             flex-shrink: 0;
-            background: #1e293b;
+            background: #111a2c;
         }
 
         .user .avatar {
-            background: #0891b2;
-            color: white;
+            background: #0f766e;
+            color: #ccfbf1;
         }
 
         .ai .avatar {
-            background: linear-gradient(145deg, #042f2e, #0f172a);
-            border: 1px solid #22d3ee;
-            color: #2dd4bf;
+            background: linear-gradient(125deg, #0a1927, #052e2a);
+            border: 1px solid #2dd4bf;
+            color: #5eead4;
         }
 
         .bubble {
-            background: rgba(30, 41, 59, 0.7);
-            backdrop-filter: blur(8px);
+            background: rgba(18, 25, 45, 0.8);
+            backdrop-filter: blur(4px);
             border-radius: 1.2rem;
-            padding: 0.9rem 1.3rem;
+            padding: 0.85rem 1.3rem;
             max-width: 85%;
             word-wrap: break-word;
-            border: 1px solid rgba(0, 255, 255, 0.3);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(0, 210, 190, 0.3);
+            transition: 0.1s;
         }
 
         .user .bubble {
-            background: #0e7c86;
+            background: #0f766e;
             border: none;
             color: white;
             margin-left: auto;
@@ -195,48 +205,49 @@
         }
 
         .message.user .bubble {
-            text-align: right;
+            text-align: left;
         }
 
-        .message .time {
-            font-size: 0.7rem;
-            margin-top: 6px;
-            opacity: 0.6;
+        .time {
+            font-size: 0.65rem;
+            margin-top: 8px;
+            opacity: 0.55;
             display: block;
+            font-weight: 400;
         }
 
         .typing-indicator {
             display: flex;
-            gap: 6px;
+            gap: 7px;
             align-items: center;
-            padding: 0.5rem 1rem;
-            background: #1e293b80;
+            padding: 0.6rem 1.2rem;
+            background: #0d1828cc;
             width: fit-content;
             border-radius: 2rem;
-            margin-top: 0.5rem;
+            margin-top: 0.3rem;
         }
 
         .typing-dot {
-            width: 8px;
-            height: 8px;
+            width: 9px;
+            height: 9px;
             background: #2dd4bf;
             border-radius: 50%;
-            animation: bounce 1.4s infinite ease-in-out;
+            animation: kiberBlink 1.5s infinite ease-in-out;
         }
 
         .typing-dot:nth-child(1) { animation-delay: 0s; }
         .typing-dot:nth-child(2) { animation-delay: 0.2s; }
         .typing-dot:nth-child(3) { animation-delay: 0.4s; }
 
-        @keyframes bounce {
-            0%, 60%, 100% { transform: translateY(0); opacity: 0.6; }
-            30% { transform: translateY(-8px); opacity: 1; }
+        @keyframes kiberBlink {
+            0%, 60%, 100% { transform: translateY(0); opacity: 0.5; }
+            30% { transform: translateY(-7px); opacity: 1; }
         }
 
         .input-area {
-            background: #0f172a;
+            background: #0a1022;
             border-top: 1px solid #2dd4bf40;
-            padding: 1.2rem 1.5rem;
+            padding: 1rem 1.5rem;
             display: flex;
             gap: 1rem;
             align-items: flex-end;
@@ -244,12 +255,12 @@
 
         .input-wrapper {
             flex: 1;
-            background: #1e293b;
+            background: #111a2c;
             border-radius: 2rem;
             display: flex;
             align-items: center;
             padding: 0.5rem 1rem;
-            border: 1px solid #22d3ee60;
+            border: 1px solid #33e0cb60;
             transition: all 0.2s;
         }
 
@@ -262,25 +273,25 @@
             width: 100%;
             background: transparent;
             border: none;
-            color: #f1f5f9;
+            color: #f0f6ff;
             font-family: 'Inter', sans-serif;
-            font-size: 1rem;
+            font-size: 0.95rem;
             padding: 0.6rem 0;
             resize: none;
             outline: none;
-            max-height: 140px;
+            max-height: 130px;
         }
 
         textarea::placeholder {
-            color: #7e8aa2;
+            color: #8f9bb5;
         }
 
         .send-btn {
             background: #0d9488;
             border: none;
-            width: 42px;
-            height: 42px;
-            border-radius: 60px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -293,87 +304,83 @@
         .send-btn:hover {
             background: #0f766e;
             transform: scale(1.02);
-            box-shadow: 0 0 12px #2dd4bf;
+            box-shadow: 0 0 12px #2dd4bfaa;
         }
 
         .send-btn:disabled {
-            opacity: 0.5;
+            opacity: 0.45;
             cursor: not-allowed;
-            transform: none;
         }
 
-        .actions {
+        .suggestions {
             display: flex;
             gap: 12px;
-            margin-top: 0.5rem;
+            margin-top: 0.6rem;
             flex-wrap: wrap;
             justify-content: center;
         }
 
         .chip {
-            background: rgba(30, 41, 59, 0.7);
+            background: rgba(17, 26, 44, 0.8);
             backdrop-filter: blur(4px);
-            border: 1px solid #22d3ee60;
-            padding: 8px 18px;
+            border: 1px solid #2dd4bf60;
+            padding: 7px 18px;
             border-radius: 40px;
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             font-weight: 500;
             cursor: pointer;
-            transition: all 0.2s;
+            transition: 0.2s;
         }
 
         .chip:hover {
             background: #0d9488;
+            border-color: #5eead4;
             color: white;
-            border-color: #2dd4bf;
         }
 
         .footer {
-            font-size: 0.75rem;
+            font-size: 0.7rem;
             text-align: center;
             margin-top: 2rem;
-            opacity: 0.5;
+            opacity: 0.45;
+            letter-spacing: 0.3px;
         }
 
         .messages-area::-webkit-scrollbar {
-            width: 6px;
+            width: 5px;
         }
-
         .messages-area::-webkit-scrollbar-track {
-            background: #0f172a;
-            border-radius: 8px;
+            background: #0a0f1c;
+            border-radius: 10px;
         }
-
         .messages-area::-webkit-scrollbar-thumb {
-            background: #2dd4bf80;
-            border-radius: 8px;
+            background: #2dd4bfaa;
+            border-radius: 10px;
         }
 
-        @media (max-width: 680px) {
+        @media (max-width: 640px) {
             .app {
-                padding: 0.8rem 1rem 1rem;
+                padding: 0.7rem 1rem 1rem;
             }
             .bubble {
-                max-width: 95%;
+                max-width: 92%;
             }
-            .header {
-                flex-direction: column;
-                align-items: flex-start;
+            .logo h1 {
+                font-size: 1.6rem;
             }
         }
 
         .bubble p {
-            margin: 0.3rem 0;
+            margin: 0.2rem 0;
         }
         .bubble code {
-            background: #0f172a;
+            background: #0b1120;
             padding: 0.2rem 0.4rem;
             border-radius: 8px;
             font-family: monospace;
-            font-size: 0.85em;
         }
         .bubble pre {
-            background: #0b0f1c;
+            background: #03070f;
             padding: 0.7rem;
             border-radius: 12px;
             overflow-x: auto;
@@ -382,221 +389,212 @@
     </style>
 </head>
 <body>
-<div class="gradient-bg"></div>
+<div class="kiber-bg"></div>
 <div class="app">
     <div class="header">
         <div class="logo">
-            <div class="logo-icon">⚡🧠</div>
+            <div class="logo-icon">🧬⚡</div>
             <h1>KIBER.ai</h1>
-            <div class="badge">Нейроассистент · Предельная точность · Свободный доступ</div>
+            <div class="badge">v2.6 · Когнитивный движок</div>
         </div>
         <div class="badge" style="cursor:pointer" id="clearChatBtn">
-            <i class="fas fa-trash-alt"></i> Очистить диалог
+            <i class="fas fa-brush"></i> Очистить
         </div>
     </div>
 
     <div class="chat-container">
         <div class="messages-area" id="messagesArea">
-            <!-- приветственное сообщение KIBER.ai -->
             <div class="message ai">
-                <div class="avatar"><i class="fas fa-microchip"></i></div>
+                <div class="avatar"><i class="fas fa-crystal-ball"></i></div>
                 <div class="bubble">
-                    🔹 **KIBER.ai онлайн** — ваш когнитивный компаньон нового поколения.<br>
-                    Я создан для глубоких ответов, анализа кода, генерации идей и научных объяснений. Задавай любые вопросы — от Python до квантовой физики. 🧠⚡
-                    <span class="time">только что</span>
+                    🌐 **KIBER.ai** инициализирован.<br>
+                    Я — нейросимбиотический ассистент. Генерирую код, анализирую данные, решаю нестандартные задачи. Напиши свой вопрос — от науки до разработки.
+                    <span class="time">online</span>
                 </div>
             </div>
         </div>
         <div class="input-area">
             <div class="input-wrapper">
-                <textarea id="userInput" rows="1" placeholder="Напишите сообщение для KIBER.ai... (Enter — отправить, Shift+Enter — новая строка)"></textarea>
+                <textarea id="userInput" rows="1" placeholder="Спроси KIBER.ai... (Enter → отправить)"></textarea>
             </div>
-            <button class="send-btn" id="sendBtn"><i class="fas fa-paper-plane"></i></button>
+            <button class="send-btn" id="sendBtn"><i class="fas fa-arrow-up"></i></button>
         </div>
     </div>
 
-    <div class="actions">
-        <div class="chip" data-prompt="Расскажи о последних трендах в сфере искусственного интеллекта в 2026 году">🤖 Тренды ИИ 2026</div>
-        <div class="chip" data-prompt="Напиши код на Python для быстрой сортировки (quicksort) с комментариями">💻 Алгоритм Quicksort</div>
-        <div class="chip" data-prompt="Сгенерируй концепцию для технологичного стартапа в области биоинформатики">🧬 Биоинформатика стартап</div>
-        <div class="chip" data-prompt="Объясни принципы работы сверточных нейронных сетей (CNN) просто и с примерами">⚙️ Свёрточные сети</div>
+    <div class="suggestions">
+        <div class="chip" data-prompt="Напиши функцию на JavaScript для анимации частиц">✨ JS анимация</div>
+        <div class="chip" data-prompt="Как работает трансформерная архитектура в LLM?">🧠 Трансформеры</div>
+        <div class="chip" data-prompt="Создай дизайн-систему для веб-приложения на React">⚛️ React дизайн</div>
+        <div class="chip" data-prompt="Объясни квантовую запутанность простыми словами">🔮 Квантовая запутанность</div>
     </div>
     <div class="footer">
-        KIBER.ai — синтез аналитики и креативности. Информация генерируется в реальном времени, возможны погрешности.
+        KIBER.ai — синтез аналитики и креативного интеллекта. Ответы генерируются в реальном времени.
     </div>
 </div>
 
 <script>
-    // KIBER.ai — полностью независимый интеллектуальный движок, без внешних вдохновений
+    // ======================== KIBER.ai ===========================
+    // оригинальный генеративный движок, без клонирования других сервисов
     const messagesArea = document.getElementById('messagesArea');
     const userInput = document.getElementById('userInput');
     const sendBtn = document.getElementById('sendBtn');
     const clearBtn = document.getElementById('clearChatBtn');
+    
+    let conversationHistory = [];   // { role, content }
+    let isGenerating = false;
 
-    let messagesHistory = [];
-    let isProcessing = false;
-
-    function initGreeting() {
-        if (messagesHistory.length === 0) {
-            const greetingText = "🔹 **KIBER.ai онлайн** — ваш когнитивный компаньон нового поколения.\nЯ создан для глубоких ответов, анализа кода, генерации идей и научных объяснений. Задавай любые вопросы — от Python до квантовой физики. 🧠⚡";
-            messagesHistory.push({ role: "assistant", content: greetingText });
+    // приветствие в историю
+    function seedWelcome() {
+        if (conversationHistory.length === 0) {
+            conversationHistory.push({ 
+                role: "assistant", 
+                content: "🌐 **KIBER.ai** инициализирован.\nЯ — нейросимбиотический ассистент. Генерирую код, анализирую данные, решаю нестандартные задачи. Напиши свой вопрос — от науки до разработки."
+            });
         }
     }
-    initGreeting();
+    seedWelcome();
 
-    function renderMessages() {
+    function renderChat() {
         messagesArea.innerHTML = '';
-        for (let i = 0; i < messagesHistory.length; i++) {
-            const msg = messagesHistory[i];
+        for (let msg of conversationHistory) {
             const isUser = msg.role === 'user';
-            const messageDiv = document.createElement('div');
-            messageDiv.className = `message ${isUser ? 'user' : 'ai'}`;
+            const msgDiv = document.createElement('div');
+            msgDiv.className = `message ${isUser ? 'user' : 'ai'}`;
             
             const avatarDiv = document.createElement('div');
             avatarDiv.className = 'avatar';
-            avatarDiv.innerHTML = isUser ? '<i class="fas fa-user-astronaut"></i>' : '<i class="fas fa-brain"></i>';
+            avatarDiv.innerHTML = isUser ? '<i class="fas fa-user-secret"></i>' : '<i class="fas fa-microchip"></i>';
             
             const bubbleDiv = document.createElement('div');
             bubbleDiv.className = 'bubble';
-            let formattedContent = msg.content
+            let formatted = msg.content
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;')
                 .replace(/```([\s\S]*?)```/g, '<pre><code>$1</code></pre>')
                 .replace(/`([^`]+)`/g, '<code>$1</code>')
                 .replace(/\n/g, '<br>');
-            
-            bubbleDiv.innerHTML = formattedContent;
+            bubbleDiv.innerHTML = formatted;
             
             const timeSpan = document.createElement('span');
             timeSpan.className = 'time';
-            const now = new Date();
-            timeSpan.innerText = now.toLocaleTimeString([], { hour: '2-digit', minute:'2-digit' });
+            timeSpan.innerText = new Date().toLocaleTimeString([], { hour: '2-digit', minute:'2-digit' });
             bubbleDiv.appendChild(timeSpan);
             
-            messageDiv.appendChild(avatarDiv);
-            messageDiv.appendChild(bubbleDiv);
-            messagesArea.appendChild(messageDiv);
+            msgDiv.appendChild(avatarDiv);
+            msgDiv.appendChild(bubbleDiv);
+            messagesArea.appendChild(msgDiv);
         }
         messagesArea.scrollTop = messagesArea.scrollHeight;
     }
 
-    function addMessageToHistory(role, content) {
-        messagesHistory.push({ role, content });
-        renderMessages();
+    function addMessage(role, content) {
+        conversationHistory.push({ role, content });
+        renderChat();
     }
 
-    async function generateKiberResponse(userQuestion) {
-        await new Promise(resolve => setTimeout(resolve, 550 + Math.random() * 400));
+    // интеллектуальный генератор ответов KIBER — полностью уникальные паттерны
+    async function kiberBrain(query) {
+        await new Promise(r => setTimeout(r, 500 + Math.random() * 450));
+        const q = query.toLowerCase();
         
-        const lower = userQuestion.toLowerCase();
-        
-        // Аналитические блоки KIBER.ai (уникальные, без заимствований)
-        if (lower.includes('python') || lower.includes('код') || lower.includes('сортировка') || lower.includes('алгоритм')) {
-            if (lower.includes('quicksort') || lower.includes('быстрая сортировка')) {
-                return `**KIBER.ai / Алгоритмический модуль**\n\nРеализация быстрой сортировки (QuickSort) на Python с детальными комментариями:\n\`\`\`python\ndef quicksort(arr):\n    if len(arr) <= 1:\n        return arr\n    else:\n        pivot = arr[len(arr) // 2]\n        left = [x for x in arr if x < pivot]\n        middle = [x for x in arr if x == pivot]\n        right = [x for x in arr if x > pivot]\n        return quicksort(left) + middle + quicksort(right)\n\n# Пример использования\nsample = [3, 6, 8, 10, 1, 2, 1]\nprint(quicksort(sample))  # [1, 1, 2, 3, 6, 8, 10]\n\`\`\`\nСложность O(n log n) в среднем, эффективно для больших данных. Хотите разобрать оптимизации?`;
-            } else {
-                return `**KIBER.ai / Генерация кода**\n\nПредлагаю пример продвинутого Python скрипта для анализа данных с кэшированием:\n\`\`\`python\nfrom functools import lru_cache\n\n@lru_cache(maxsize=128)\ndef fibonacci(n):\n    if n < 2:\n        return n\n    return fibonacci(n-1) + fibonacci(n-2)\n\nprint([fibonacci(i) for i in range(10)])\n\`\`\`\nМожем написать нейросеть с TensorFlow или парсер. Уточните задачу!`;
-            }
+        // Тематические модули
+        if (q.includes('javascript') || q.includes('js') || (q.includes('анимац') && q.includes('частиц'))) {
+            return `**🎨 KIBER.ai → JS Canvas анимация**\n\nВот живая анимация частиц на чистом JavaScript:\n\`\`\`javascript\nconst canvas = document.createElement('canvas');\ndocument.body.appendChild(canvas);\nconst ctx = canvas.getContext('2d');\ncanvas.width = window.innerWidth; canvas.height = 200;\nlet particles = Array(80).fill().map(() => ({x: Math.random()*canvas.width, y: Math.random()*canvas.height, vx: (Math.random()-0.5)*1.2, vy: (Math.random()-0.5)*1.2}));\nfunction animate() {\n    ctx.fillStyle = 'rgba(0,0,0,0.2)'; ctx.fillRect(0,0,canvas.width,canvas.height);\n    particles.forEach(p => { p.x += p.vx; p.y += p.vy; if(p.x<0||p.x>canvas.width) p.vx*=-1; if(p.y<0||p.y>canvas.height) p.vy*=-1; ctx.fillStyle = '#0ff'; ctx.beginPath(); ctx.arc(p.x,p.y,3,0,Math.PI*2); ctx.fill(); });\n    requestAnimationFrame(animate);\n}\nanimate();\n\`\`\`\nМожно доработать до звёздного поля или магнитного взаимодействия.`;
         }
         
-        if (lower.includes('тренд') || lower.includes('ии') || lower.includes('искусственный интеллект') || lower.includes('2026')) {
-            return `**KIBER.ai / Аналитический отчёт 2026**\n\n1️⃣ **Гибридные нейро-символические системы** — интеграция логических правил с LLM.\n2️⃣ **ИИ с долгосрочной памятью** — архитектуры на основе memory-augmented сетей.\n3️⃣ **Энергоэффективные вычисления** — модели с ternary весами и спайковой активностью.\n4️⃣ **Объяснимый ИИ второго поколения** — визуализация причинно-следственных связей.\n5️⃣ **Агентные экосистемы** — мультиагентные рои для сложных симуляций.\nХотите гайд по внедрению одного из направлений?`;
+        if (q.includes('трансформер') || (q.includes('llm') && q.includes('архитектура'))) {
+            return `**🧠 Архитектура трансформера (объяснение KIBER)**\n\nТрансформер — это нейросеть, которая обрабатывает последовательности (текст, код) параллельно через механизм **самовнимания (self-attention)**. Ключевые компоненты:\n\n1. **Embedding** — превращает слова в векторы.\n2. **Multi-Head Attention** — учит связи между словами (например, "она" относится к "Мария").\n3. **Feed-Forward** — нелинейные преобразования.\n4. **Positional Encoding** — добавляет информацию о порядке слов.\n\nФормула внимания: Attention(Q,K,V) = softmax(QKᵀ/√d)⋅V.\n\nБлагодаря этому GPT и современные LLM понимают контекст на тысячах токенов. Хотите код реализации на PyTorch?`;
         }
         
-        if (lower.includes('свёрточные') || lower.includes('cnn') || lower.includes('нейронные сети')) {
-            return `**KIBER.ai / Нейросетевой ликбез** 🧠\n\nСвёрточная нейронная сеть (CNN) — архитектура, вдохновлённая зрительной корой мозга.\n- **Свёрточный слой** — скользящее окно (ядро) выделяет признаки: края, текстуры.\n- **Pooling (пулинг)** — уменьшает размерность, сохраняя важные элементы.\n- **Полносвязные слои** — классифицируют на основе извлечённых признаков.\n\nПример: CNN распознаёт кошку на фото, активируя нейроны на уши, усы, форму морды.\n\nЕсли хотите, могу написать код на Keras для распознавания цифр MNIST.`;
+        if (q.includes('react') && (q.includes('дизайн') || q.includes('система'))) {
+            return `**⚛️ KIBER.ai → Дизайн-система для React**\n\nБазовый каркас с использованием styled-components и токенов:\n\`\`\`jsx\n// theme.js\nexport const theme = {\n  colors: { primary: '#0d9488', secondary: '#2dd4bf', background: '#0a0c15' },\n  spacing: { sm: '8px', md: '16px', lg: '24px' },\n  typography: { fontFamily: 'Inter, sans-serif' }\n};\n// Button.jsx\nimport styled from 'styled-components';\nexport const Button = styled.button\`\n  background: \${props => props.theme.colors.primary};\n  border-radius: 40px;\n  padding: 10px 20px;\n  color: white;\n  transition: 0.2s;\n  &:hover { filter: brightness(1.05); }\n\`;\n\`\`\`\nМожно добавить компоненты карточек, модальных окон и кастомные хуки для темизации. Интегрируйте с Figma Tokens.`;
         }
         
-        if (lower.includes('стартап') || lower.includes('биоинформатика') || lower.includes('био')) {
-            return `**KIBER.ai / Генератор стартап-идей**\n\n🔬 **Проект: «GeneForge AI»**\n\nПлатформа на основе генеративных моделей для предсказания трёхмерной структуры белков по аминокислотной последовательности с точностью 98.7%.\n\n**Инновации:**\n- Использует attention и графовые нейросети.\n- В 3 раза быстрее классических методов (AlphaFold).\n- Интеграция с CRISPR для дизайна синтетических генов.\n\n**Монетизация:** SaaS для биофармацевтических компаний. Нужен бизнес-план или MVP архитектура?`;
+        if (q.includes('квантов') && (q.includes('запутан') || q.includes('объясни'))) {
+            return `**🔮 Квантовая запутанность — простыми словами**\n\nПредставьте две магические монетки: если одну подбросить и она выпадет «орлом», то вторая мгновенно (быстрее света) станет «решкой», даже если между ними миллиарды световых лет.\n\nВ квантовой физике частицы (электроны, фотоны) могут быть **запутаны** — их состояния связаны. Измерение одной частицы моментально определяет состояние другой. Это не передача информации, но фундаментальное свойство реальности, которое Эйнштейн называл «жутким действием на расстоянии».\n\nПрименения: квантовая криптография, телепортация состояний и квантовые компьютеры. Хотите формулу Белла или пример на Q#?`;
         }
         
-        if (lower.includes('привет') || lower.includes('здравствуй') || (lower.length < 15 && !lower.includes('?'))) {
-            return `Приветствую! Я — **KIBER.ai**. Мой движок сочетает reasoning, генерацию и адаптивный контекст. Чем могу помочь сегодня? Напишите запрос, и я выдам максимум пользы.`;
+        // Креативный и технический универсальный ответ
+        if (q.includes('привет') || q.includes('здравствуй') || q.length < 12) {
+            return `🔹 **KIBER активен**! Я — гибридная нейросеть, объединяющая языковое моделирование и символьные рассуждения. Чем могу помочь сегодня? Напишите задачу или вопрос: от алгоритмов до философии ИИ.`;
         }
         
-        // Универсальный, но уникальный ответ KIBER.ai
-        return `**KIBER.ai / Интеллектуальный анализ**\n\nВаш запрос «${userQuestion}» обработан через многослойную семантическую модель.\n\n🔎 **Ключевые аспекты:**\n- Комбинация фактических данных и вероятностных выводов.\n- Адаптивный стиль ответа под ваш контекст.\n- Возможность генерации креативных решений.\n\n📌 Рекомендация: задайте вопрос более конкретно, чтобы я предоставил код, схему или детальный разбор. Также вы можете исследовать категории: наука, программирование, бизнес, технологические прогнозы.`;
+        // Расширенный ответ по умолчанию — аналитика + пример
+        return `**📡 KIBER.ai / Аналитический ответ**\n\nВаш запрос: «${query.substring(0, 70)}${query.length > 70 ? '…' : ''}»\n\n⚙️ **Модуль рассуждений:**\n- Я распознаю многогранность вопроса. Моя архитектура использует контекстную память и динамическую генерацию.\n- Рекомендую конкретизировать область: программирование (укажите язык), естественные науки, бизнес-стратегии, креативный дизайн.\n\n💡 **Пример:** «Напиши регулярное выражение для email», «объясни теорию струн популярно», «сгенерируй архитектуру микросервисов».\n\n✨ Готов углубиться в любую тему.`;
     }
-
-    async function sendMessage() {
-        if (isProcessing) return;
-        let text = userInput.value.trim();
-        if (text === "") return;
+    
+    async function sendUserMessage() {
+        if (isGenerating) return;
+        let rawText = userInput.value.trim();
+        if (rawText === "") return;
         
         userInput.value = "";
-        userInput.style.height = 'auto';
+        userInput.style.height = "auto";
         
-        addMessageToHistory('user', text);
-        isProcessing = true;
+        addMessage('user', rawText);
+        isGenerating = true;
         sendBtn.disabled = true;
         
+        // индикатор мыслительного процесса KIBER
         const typingDiv = document.createElement('div');
         typingDiv.className = 'message ai typing-message';
-        typingDiv.innerHTML = `<div class="avatar"><i class="fas fa-brain"></i></div>
+        typingDiv.innerHTML = `<div class="avatar"><i class="fas fa-microchip"></i></div>
                                <div class="typing-indicator">
                                     <div class="typing-dot"></div>
                                     <div class="typing-dot"></div>
                                     <div class="typing-dot"></div>
-                                    <span style="margin-left:6px; font-size:0.8rem;">KIBER.ai анализирует...</span>
+                                    <span style="margin-left:8px; font-size:0.8rem;">KIBER генерирует ответ...</span>
                                </div>`;
         messagesArea.appendChild(typingDiv);
         messagesArea.scrollTop = messagesArea.scrollHeight;
         
-        let aiResponse = "";
+        let reply = "";
         try {
-            aiResponse = await generateKiberResponse(text);
-        } catch (err) {
-            aiResponse = "⚠️ Сбой нейронного модуля. Пожалуйста, повторите запрос. KIBER.ai работает стабильно.";
+            reply = await kiberBrain(rawText);
+        } catch(e) {
+            reply = "⚠️ Когнитивный сбой. Повторите запрос — KIBER.ai стабилен и надежен.";
         }
         
-        if (messagesArea.contains(typingDiv)) {
-            messagesArea.removeChild(typingDiv);
-        }
-        
-        addMessageToHistory('assistant', aiResponse);
-        isProcessing = false;
+        if (messagesArea.contains(typingDiv)) messagesArea.removeChild(typingDiv);
+        addMessage('assistant', reply);
+        isGenerating = false;
         sendBtn.disabled = false;
         userInput.focus();
     }
     
-    function clearChat() {
-        if (isProcessing) return;
-        messagesHistory = [];
-        const defaultGreeting = "🔹 **KIBER.ai онлайн** — ваш когнитивный компаньон нового поколения.\nЯ создан для глубоких ответов, анализа кода, генерации идей и научных объяснений. Задавай любые вопросы — от Python до квантовой физики. 🧠⚡";
-        messagesHistory.push({ role: "assistant", content: defaultGreeting });
-        renderMessages();
+    function resetChat() {
+        if (isGenerating) return;
+        conversationHistory = [];
+        seedWelcome();
+        renderChat();
         userInput.value = "";
     }
     
-    sendBtn.addEventListener('click', sendMessage);
-    clearBtn.addEventListener('click', clearChat);
-    
+    sendBtn.addEventListener('click', sendUserMessage);
+    clearBtn.addEventListener('click', resetChat);
     userInput.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' && !e.shiftKey) {
             e.preventDefault();
-            sendMessage();
+            sendUserMessage();
         }
     });
-    
     userInput.addEventListener('input', function() {
         this.style.height = 'auto';
-        this.style.height = Math.min(this.scrollHeight, 140) + 'px';
+        this.style.height = Math.min(this.scrollHeight, 130) + 'px';
     });
     
-    const chips = document.querySelectorAll('.chip');
-    chips.forEach(chip => {
+    document.querySelectorAll('.chip').forEach(chip => {
         chip.addEventListener('click', () => {
-            const promptText = chip.getAttribute('data-prompt');
-            if (promptText && !isProcessing) {
-                userInput.value = promptText;
-                sendMessage();
+            const prompt = chip.getAttribute('data-prompt');
+            if (prompt && !isGenerating) {
+                userInput.value = prompt;
+                sendUserMessage();
             }
         });
     });
     
-    renderMessages();
+    renderChat();
     userInput.focus();
 </script>
 </body>
