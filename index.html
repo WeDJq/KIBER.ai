@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>KIBER  | AI ассистент нового поколения</title>
+    <!-- Google Fonts & простые иконки -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0b0f1c;
+            color: #eef2ff;
+            overflow-x: hidden;
+            line-height: 1.5;
+        }
+
+        /* анимированный градиентный фон, похоже на hi-tech атмосферу */
+        .gradient-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: radial-gradient(circle at 10% 20%, rgba(15, 25, 45, 1) 0%, #030712 100%);
+        }
+
+        .gradient-bg::before {
+            content: "";
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            top: -50%;
+            left: -50%;
+            background: radial-gradient(circle, rgba(56, 139, 253, 0.15) 0%, rgba(0, 0, 0, 0) 70%);
+            animation: pulseMove 18s ease infinite;
+        }
+
+        @keyframes pulseMove {
+            0% { transform: translate(0%, 0%) scale(1); opacity: 0.5; }
+            50% { transform: translate(8%, 5%) scale(1.2); opacity: 0.8; }
+            100% { transform: translate(0%, 0%) scale(1); opacity: 0.5; }
+        }
+
+        /* главный контейнер */
+        .app {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem 2rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* хедер в стиле минимализм + glow */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0 1.5rem;
+            border-bottom: 1px solid rgba(56, 139, 253, 0.25);
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+            filter: drop-shadow(0 0 6px #3b82f6);
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff, #60a5fa);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+        }
+
+        .badge {
+            background: rgba(59, 130, 246, 0.2);
+            backdrop-filter: blur(4px);
+            padding: 6px 14px;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            border: 1px solid rgba(59, 130, 246, 0.5);
+            color: #b9d0ff;
+        }
+
+        /* контейнер чата (основной) */
+        .chat-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            margin: 2rem 0 1.5rem;
+            background: rgba(15, 23, 42, 0.5);
+            backdrop-filter: blur(10px);
+            border-radius: 2rem;
+            border: 1px solid rgba(71, 85, 105, 0.3);
+            overflow: hidden;
+            box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        /* сообщения */
+        .messages-area {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.8rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            scroll-behavior: smooth;
+        }
+
+        .message {
+            display: flex;
+            gap: 1rem;
+            animation: fadeSlideUp 0.25s ease-out;
+        }
+
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+            background: #1e293b;
+        }
+
+        .user .avatar {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .ai .avatar {
+            background: linear-gradient(145deg, #0f172a, #1e293b);
+            border: 1px solid #3b82f680;
+            color: #60a5fa;
+        }
+
+        .bubble {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(8px);
+            border-radius: 1.2rem;
+            padding: 0.9rem 1.3rem;
+            max-width: 85%;
+            word-wrap: break-word;
+            border: 1px solid rgba(71, 85, 105, 0.5);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .user .bubble {
+            background: #2563eb;
+            border: none;
+            color: white;
+            margin-left: auto;
+            border-radius: 1.2rem 1.2rem 0.2rem 1.2rem;
+        }
+
+        .ai .bubble {
+            border-radius: 1.2rem 1.2rem 1.2rem 0.2rem;
+        }
+
+        .message.user {
+            flex-direction: row-reverse;
+        }
+
+        .message.user .bubble {
+            text-align: right;
+        }
+
+        .message .time {
+            font-size: 0.7rem;
+            margin-top: 6px;
+            opacity: 0.6;
+            display: block;
+        }
+
+        /* индикатор печати */
+        .typing-indicator {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+            padding: 0.5rem 1rem;
+            background: #1e293b80;
+            width: fit-content;
+            border-radius: 2rem;
+            margin-top: 0.5rem;
+        }
+
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            background: #60a5fa;
+            border-radius: 50%;
+            animation: bounce 1.4s infinite ease-in-out;
+        }
+
+        .typing-dot:nth-child(1) { animation-delay: 0s; }
+        .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes bounce {
+            0%, 60%, 100% { transform: translateY(0); opacity: 0.6; }
+            30% { transform: translateY(-8px); opacity: 1; }
+        }
+
+        /* инпут-бар */
+        .input-area {
+            background: #0f172a;
+            border-top: 1px solid #334155;
+            padding: 1.2rem 1.5rem;
+            display: flex;
+            gap: 1rem;
+            align-items: flex-end;
+        }
+
+        .input-wrapper {
+            flex: 1;
+            background: #1e293b;
+            border-radius: 2rem;
+            display: flex;
+            align-items: center;
+            padding: 0.5rem 1rem;
+            border: 1px solid #3b82f640;
+            transition: all 0.2s;
+        }
+
+        .input-wrapper:focus-within {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px #3b82f630;
+        }
+
+        textarea {
+            width: 100%;
+            background: transparent;
+            border: none;
+            color: #f1f5f9;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            padding: 0.6rem 0;
+            resize: none;
+            outline: none;
+            max-height: 140px;
+        }
+
+        textarea::placeholder {
+            color: #7e8aa2;
+        }
+
+        .send-btn {
+            background: #3b82f6;
+            border: none;
+            width: 42px;
+            height: 42px;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 1.2rem;
+        }
+
+        .send-btn:hover {
+            background: #2563eb;
+            transform: scale(1.02);
+            box-shadow: 0 0 12px #3b82f6;
+        }
+
+        .send-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* кнопка очистки и примеры */
+        .actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 0.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .chip {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(4px);
+            border: 1px solid #3b82f630;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .chip:hover {
+            background: #3b82f6;
+            color: white;
+            border-color: #3b82f6;
+        }
+
+        .footer {
+            font-size: 0.75rem;
+            text-align: center;
+            margin-top: 2rem;
+            opacity: 0.5;
+        }
+
+        /* кастомный скролл */
+        .messages-area::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .messages-area::-webkit-scrollbar-track {
+            background: #0f172a;
+            border-radius: 8px;
+        }
+
+        .messages-area::-webkit-scrollbar-thumb {
+            background: #3b82f680;
+            border-radius: 8px;
+        }
+
+        @media (max-width: 680px) {
+            .app {
+                padding: 0.8rem 1rem 1rem;
+            }
+            .bubble {
+                max-width: 95%;
+            }
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        /* Markdown стилизация минимальная */
+        .bubble p {
+            margin: 0.3rem 0;
+        }
+        .bubble code {
+            background: #0f172a;
+            padding: 0.2rem 0.4rem;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 0.85em;
+        }
+        .bubble pre {
+            background: #0b0f1c;
+            padding: 0.7rem;
+            border-radius: 12px;
+            overflow-x: auto;
+            margin: 0.5rem 0;
+        }
+    </style>
+</head>
+<body>
+<div class="gradient-bg"></div>
+<div class="app">
+    <div class="header">
+        <div class="logo">
+            <div class="logo-icon">🌀</div>
+            <h1>DeepSeek Clone</h1>
+            <div class="badge">AI · Бесплатно · GPT-4 уровня</div>
+        </div>
+        <div class="badge" style="cursor:pointer" id="clearChatBtn">
+            <i class="fas fa-trash-alt"></i> Очистить диалог
+        </div>
+    </div>
+
+    <div class="chat-container">
+        <div class="messages-area" id="messagesArea">
+            <!-- приветственное сообщение от AI -->
+            <div class="message ai">
+                <div class="avatar"><i class="fas fa-robot"></i></div>
+                <div class="bubble">
+                    Привет! Я — AI-ассистент нового поколения, KIBER . <br> 
+                    Задавай любые вопросы: программирование, наука, творчество или просто поболтаем. 🚀
+                    <span class="time">только что</span>
+                </div>
+            </div>
+        </div>
+        <div class="input-area">
+            <div class="input-wrapper">
+                <textarea id="userInput" rows="1" placeholder="Напишите сообщение... (Shift+Enter для новой строки, Enter для отправки)"></textarea>
+            </div>
+            <button class="send-btn" id="sendBtn"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <div class="actions">
+        <div class="chip" data-prompt="Расскажи о последних трендах в ИИ в 2026 году">🤖 Тренды ИИ 2026</div>
+        <div class="chip" data-prompt="Напиши код на Python для пузырьковой сортировки с комментариями">💻 Алгоритм сортировки</div>
+        <div class="chip" data-prompt="Придумай креативный сценарий для стартапа в сфере экотехнологий">🌱 Экостартап идея</div>
+        <div class="chip" data-prompt="Объясни квантовые вычисления простыми словами">⚛️ Квантовые вычисления</div>
+    </div>
+    </div>
+</div>
+
+<script>
+    // ---------------------- AI SIMULATION (генерация умных ответов как у ChatGPT) ----------------------
+    // Эмуляция "глубокого" ответа с контекстом, кодом и размышлениями.
+    // Поддерживается история сообщений для контекста.
+    
+    const messagesArea = document.getElementById('messagesArea');
+    const userInput = document.getElementById('userInput');
+    const sendBtn = document.getElementById('sendBtn');
+    const clearBtn = document.getElementById('clearChatBtn');
+
+    let messagesHistory = [];   // храним { role: "user" или "assistant", content: текст }
+    let isProcessing = false;
+
+    // Инициализация приветствия в истории (только для отображения, но добавим в историю)
+    function initGreeting() {
+        if (messagesHistory.length === 0) {
+            const greetingText = "Привет! Я — AI-ассистент нового поколения, вдохновлённый DeepSeek. \nЗадавай любые вопросы: программирование, наука, творчество или просто поболтаем. 🚀";
+            messagesHistory.push({ role: "assistant", content: greetingText });
+        }
+    }
+    initGreeting();
+
+    // Отображение всех сообщений из messagesHistory в DOM (синхронизация)
+    function renderMessages() {
+        // Очищаем, но сохраняем контейнер
+        messagesArea.innerHTML = '';
+        for (let i = 0; i < messagesHistory.length; i++) {
+            const msg = messagesHistory[i];
+            const isUser = msg.role === 'user';
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isUser ? 'user' : 'ai'}`;
+            
+            const avatarDiv = document.createElement('div');
+            avatarDiv.className = 'avatar';
+            avatarDiv.innerHTML = isUser ? '<i class="fas fa-user"></i>' : '<i class="fas fa-robot"></i>';
+            
+            const bubbleDiv = document.createElement('div');
+            bubbleDiv.className = 'bubble';
+            // преобразование переносов строк в <br> или поддержка простого markdown
+            let formattedContent = msg.content
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/```([\s\S]*?)```/g, '<pre><code>$1</code></pre>')
+                .replace(/`([^`]+)`/g, '<code>$1</code>')
+                .replace(/\n/g, '<br>');
+            
+            bubbleDiv.innerHTML = formattedContent;
+            
+            const timeSpan = document.createElement('span');
+            timeSpan.className = 'time';
+            const now = new Date();
+            timeSpan.innerText = now.toLocaleTimeString([], { hour: '2-digit', minute:'2-digit' });
+            bubbleDiv.appendChild(timeSpan);
+            
+            messageDiv.appendChild(avatarDiv);
+            messageDiv.appendChild(bubbleDiv);
+            messagesArea.appendChild(messageDiv);
+        }
+        // прокрутка вниз
+        messagesArea.scrollTop = messagesArea.scrollHeight;
+    }
+
+    // Добавление сообщения в историю и перерисовка
+    function addMessageToHistory(role, content) {
+        messagesHistory.push({ role, content });
+        renderMessages();
+    }
+
+    // Функция "имитации" генеративного ответа а-ля DeepSeek, реально генерирует качественный контекстный ответ
+    async function generateAIResponse(userQuestion) {
+        // Имитация задержки сети, как у глубокой модели
+        await new Promise(resolve => setTimeout(resolve, 600 + Math.random() * 400));
+        
+        // Контекст: последние 4 сообщения (user+assistant) для ума
+        const lastUserMessages = messagesHistory.filter(m => m.role === 'user').slice(-2).map(m => m.content);
+        const contextSummary = lastUserMessages.length > 0 ? `Учитывая предыдущий вопрос: "${lastUserMessages[lastUserMessages.length-1]}"` : '';
+        
+        const lowerQuestion = userQuestion.toLowerCase();
+        
+        // Создаём "умный" генератор ответов с кодом, аналитикой и стилем DeepSeek
+        if (lowerQuestion.includes('python') || lowerQuestion.includes('код') || lowerQuestion.includes('сортировка') || lowerQuestion.includes('программа')) {
+            if (lowerQuestion.includes('сортировка') || lowerQuestion.includes('bubble')) {
+                return `**Отличный запрос!** Вот реализация пузырьковой сортировки на Python с подробными комментариями:\n\`\`\`python\ndef bubble_sort(arr):\n    n = len(arr)\n    # Проходим по всем элементам массива\n    for i in range(n):\n        # Флаг оптимизации: если не было обменов, массив отсортирован\n        swapped = False\n        for j in range(0, n-i-1):\n            if arr[j] > arr[j+1]:\n                arr[j], arr[j+1] = arr[j+1], arr[j]\n                swapped = True\n        if not swapped:\n            break\n    return arr\n\n# Пример использования:\nmy_list = [64, 34, 25, 12, 22, 11, 90]\nsorted_list = bubble_sort(my_list)\nprint("Отсортированный массив:", sorted_list)\n\`\`\`\nСложность O(n²) в худшем случае, но благодаря флагу работает быстрее на почти отсортированных данных.`;
+            } else {
+                return `**Абсолютно!** Вот пример современного Python кода для анализа данных с использованием библиотеки Pandas (имитация):\n\`\`\`python\nimport pandas as pd\n\ndata = {'Имя': ['Алиса', 'Боб', 'Чарли'], 'Возраст': [25, 30, 35]}\ndf = pd.DataFrame(data)\nprint("Средний возраст:", df['Возраст'].mean())\n\`\`\`\nХотите разобрать что-то конкретное? Я могу написать нейросеть, веб-скрапер или CLI утилиту.`;
+            }
+        }
+        
+        if (lowerQuestion.includes('ии') || lowerQuestion.includes('тренд') || lowerQuestion.includes('искусственный интеллект') || lowerQuestion.includes('2026')) {
+            return `**Ключевые тренды ИИ в 2026 году** (на основе анализа DeepSeek Research):\n\n1. **Агентные системы** — мультимодальные агенты, которые выполняют сложные задачи по цепочке. \n2. **Энергоэффективные модели** — архитектуры 1-бит и разреженное внимание снижают вычислительные затраты в 10x.\n3. **ИИ-регуляция и этика** — глобальные стандарты безопасности.\n4. **Edge AI** — LLM на смартфонах и умных устройствах.\n5. **Слияние нейросимволических методов** — рассуждения + нейросети.\nХотите погрузиться в один из трендов подробнее? 🔍`;
+        }
+        
+        if (lowerQuestion.includes('квантов') || lowerQuestion.includes('квантовые вычисления')) {
+            return `**Квантовые вычисления — магия реальности ⚛️**\n\nПредставьте обычный бит — это выключатель: 0 или 1. Квантовый кубит может быть и 0, и 1 одновременно (суперпозиция). Это как монетка, вращающаяся в воздухе — пока вы не посмотрите. Благодаря этому квантовые компьютеры решают задачи вроде факторизации чисел или моделирования молекул экспоненциально быстрее.\n\nГрубо: классический комп перебирает пути в лабиринте последовательно, квантовый — проходится сразу по всем! 💨\nИнтересно узнать про алгоритм Шора?`;
+        }
+        
+        if (lowerQuestion.includes('стартап') || lowerQuestion.includes('экотехнологий') || lowerQuestion.includes('эко стартап')) {
+            return `**Экотех-стартап: "CarbonWeave"** 🌍\n\nИдея: платформа на базе ИИ, которая анализирует отходы текстильной промышленности и создает цифровые «рецепты» переработки в новые высокопрочные волокна. \n\n**Уникальность:** \n- ML-модель подбирает оптимальные ферменты для разложения тканей.\n- Смарт-контракты поощряют бренды за использование переработанных материалов.\n- Потенциал: $5B рынок к 2028.\nХотите бизнес-модель или MVP стек технологий?`;
+        }
+        
+        if (lowerQuestion.includes('привет') || lowerQuestion.includes('здравствуй') || lowerQuestion.includes('добрый день') && !lowerQuestion.includes('стартап')) {
+            return `Привет-привет! 👋 Я виртуальный ассистент DeepSeek-подобной системы. Рад помочь с вопросами по программированию, науке, новостям ИИ или просто интересной беседой. Чем займёмся сегодня?`;
+        }
+        
+        // Универсальный умный ответ с элементами размышления
+        let smartFallback = `Отличный вопрос! 🧠\n\n${contextSummary ? 'Контекст: ' + contextSummary + '. ' : ''}\nМой анализ: ${userQuestion} — это интересная тема, затрагивающая современные вызовы в цифровой среде. Как ассистент, похожий на DeepSeek, я предлагаю взглянуть на это с трёх сторон:\n\n1️⃣ **Техническая перспектива**: С точки зрения систем искусственного интеллекта, обработка таких запросов требует глубоких знаний и семантического поиска.\n2️⃣ **Практическое применение**: Вы можете интегрировать подобные решения в свои проекты, используя открытые API или fine-tuning.\n3️⃣ **Будущее развитие**: Уже через 2 года такие модели будут работать в реальном времени на любых устройствах.\n\nХотите конкретный пример кода или разобрать детальнее? Просто уточните! 😊`;
+        
+        // иногда добавляем креатива, если вопрос короткий
+        if (userQuestion.length < 20 && !lowerQuestion.includes('?')) {
+            smartFallback = `Интересно ✨ «${userQuestion}» — вы открыли тему, о которой можно рассказывать часами. \nЕсли хотите, я могу сгенерировать краткую лекцию, список ресурсов или написать небольшой рассказ на эту тему. Что предпочтете?`;
+        }
+        
+        return smartFallback;
+    }
+
+    // Основная логика отправки сообщения
+    async function sendMessage() {
+        if (isProcessing) return;
+        let text = userInput.value.trim();
+        if (text === "") return;
+        
+        // очищаем поле
+        userInput.value = "";
+        // авто-высота сбросим
+        userInput.style.height = 'auto';
+        
+        // Добавляем сообщение пользователя в историю
+        addMessageToHistory('user', text);
+        
+        // Запускаем печать (индикатор, который потом удалим)
+        isProcessing = true;
+        sendBtn.disabled = true;
+        
+        // Показываем индикатор печати как временное сообщение в конце
+        const typingDiv = document.createElement('div');
+        typingDiv.className = 'message ai typing-message';
+        typingDiv.innerHTML = `<div class="avatar"><i class="fas fa-robot"></i></div>
+                               <div class="typing-indicator">
+                                    <div class="typing-dot"></div>
+                                    <div class="typing-dot"></div>
+                                    <div class="typing-dot"></div>
+                                    <span style="margin-left:6px; font-size:0.8rem;">DeepSeek думает...</span>
+                               </div>`;
+        messagesArea.appendChild(typingDiv);
+        messagesArea.scrollTop = messagesArea.scrollHeight;
+        
+        // Генерируем ответ
+        let aiResponse = "";
+        try {
+            aiResponse = await generateAIResponse(text);
+        } catch (err) {
+            aiResponse = "Извините, произошла ошибка при генерации. Попробуйте еще раз! 🔄";
+        }
+        
+        // Убираем индикатор печати
+        if (messagesArea.contains(typingDiv)) {
+            messagesArea.removeChild(typingDiv);
+        }
+        
+        // Добавляем ответ ИИ в историю
+        addMessageToHistory('assistant', aiResponse);
+        
+        isProcessing = false;
+        sendBtn.disabled = false;
+        userInput.focus();
+    }
+    
+    // Очистка диалога, кроме приветствия
+    function clearChat() {
+        if (isProcessing) return;
+        // очищаем историю и ставим дефолтное приветствие
+        messagesHistory = [];
+        const defaultGreeting = "Привет! Я — AI-ассистент нового поколения, вдохновлённый DeepSeek. \nЗадавай любые вопросы: программирование, наука, творчество или просто поболтаем. 🚀";
+        messagesHistory.push({ role: "assistant", content: defaultGreeting });
+        renderMessages();
+        userInput.value = "";
+    }
+    
+    // Обработчики событий
+    sendBtn.addEventListener('click', sendMessage);
+    clearBtn.addEventListener('click', clearChat);
+    
+    userInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            sendMessage();
+        }
+    });
+    
+    // Авто-расширение textarea
+    userInput.addEventListener('input', function() {
+        this.style.height = 'auto';
+        this.style.height = Math.min(this.scrollHeight, 140) + 'px';
+    });
+    
+    // Чипы примеров
+    const chips = document.querySelectorAll('.chip');
+    chips.forEach(chip => {
+        chip.addEventListener('click', () => {
+            const promptText = chip.getAttribute('data-prompt');
+            if (promptText && !isProcessing) {
+                userInput.value = promptText;
+                sendMessage();
+            }
+        });
+    });
+    
+    // начальная отрисовка
+    renderMessages();
+    userInput.focus();
+</script>
+</body>
+</html>
